@@ -1,0 +1,92 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Microsoft YaHei UI", "Segoe UI", Consolas, sans-serif;
+}
+
+#pet-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+}
+
+.bubble-host {
+  position: absolute;
+  top: var(--bubble-top, auto);
+  bottom: var(--bubble-bottom, 155px);
+  left: var(--bubble-left, 8px);
+  right: var(--bubble-right, 8px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.bubble-host.near-top {
+  align-items: flex-start;
+}
+
+.bubble-host.near-left {
+  justify-content: flex-start;
+}
+
+.bubble-host.near-right {
+  justify-content: flex-end;
+}
+
+.bubble-pill {
+  max-width: min(244px, 100%);
+  box-sizing: border-box;
+  padding: 5px 11px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f8fafc;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  background: linear-gradient(
+    135deg,
+    rgba(44, 22, 54, 0.94) 0%,
+    rgba(22, 27, 50, 0.94) 50%,
+    rgba(15, 38, 60, 0.94) 100%
+  );
+  border: 1.4px solid rgba(244, 114, 182, 0.84);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.32),
+    0 4px 12px rgba(244, 114, 182, 0.24);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bubble-pill.hidden {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+#pet-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: transparent;
+  cursor: default;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#pet-canvas.dragging {
+  cursor: default;
+}

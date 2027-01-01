@@ -1,0 +1,28 @@
+{
+  "name": "aemeath-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aemeath Desktop — 爱弥斯电子幽灵桌面宠物（支持 Pure 开源纯净版与 Agent 联动版双构建）",
+  "type": "module",
+  "scripts": {
+    "dev:ui": "vite",
+    "build:ui": "tsc --noEmit && vite build",
+    "build:ui:pure": "pwsh -NoProfile -Command \"$env:VITE_EDITION='pure'; npx tsc --noEmit && npx vite build\"",
+    "build:ui:agent": "pwsh -NoProfile -Command \"$env:VITE_EDITION='agent'; npx tsc --noEmit && npx vite build\"",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build --no-bundle",
+    "build:pure": "pwsh -NoProfile -File scripts/build_releases.ps1 -Edition pure",
+    "build:agent": "pwsh -NoProfile -File scripts/build_releases.ps1 -Edition agent",
+    "build:all": "pwsh -NoProfile -File scripts/build_releases.ps1 -Edition all"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@tauri-apps/cli": "^2.12.4",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

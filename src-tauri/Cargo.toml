@@ -1,0 +1,63 @@
+[package]
+name = "aemeath-desktop"
+version = "1.0.0"
+description = "Aemeath Digital Ghost — Windows 独立像素桌宠（支持 Pure 纯净版 / Agent 反重力联动版双构建）"
+authors = ["Aemeath Desktop"]
+edition = "2021"
+rust-version = "1.77"
+default-run = "aemeath-desktop"
+
+[features]
+default = ["agy-bridge"]
+agy-bridge = []
+custom-protocol = ["tauri/custom-protocol"]
+
+[[bin]]
+name = "aemeath-desktop"
+path = "src/main.rs"
+
+[[bin]]
+name = "aemeath-hook"
+path = "src/bin/aemeath_hook.rs"
+required-features = ["agy-bridge"]
+
+[[bin]]
+name = "aemeath-bridge"
+path = "src/bin/aemeath_bridge.rs"
+required-features = ["agy-bridge"]
+
+[lib]
+name = "aemeath_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "image-ico"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "macros", "sync", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_SystemInformation",
+    "Win32_System_Registry",
+    "Win32_Networking_WinHttp",
+] }
+
+[profile.dev]
+# 防本机 rustc 栈溢出（0xc0000409），蓝图硬性要求
+debug = 0
+incremental = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aemeath Task Dispatch</title>
+  </head>
+  <body>
+    <div id="drop-viewport" class="drop-viewport">
+      <div class="card-stage">
+        <div id="drop-card" class="drop-card" data-theme="light">
+          <div id="drop-header" class="drop-header">
+            <div class="header-left">
+              <img class="brand-icon" src="/brand-icon.png" alt="" />
+              <div class="title-wrap">
+                <span class="title-main">交给哈基米处理</span>
+                <span class="title-sub">AEMEATH QUICK DISPATCH</span>
+              </div>
+            </div>
+            <div class="header-right">
+              <button id="ls-pill" class="ls-pill pending" type="button" title="点击重新检测反重力连接">
+                <span class="pill-dot"></span>
+                <span id="ls-pill-text">检测中</span>
+              </button>
+              <button id="btn-theme" class="win-btn" type="button" title="切换浅色 / 深色外观">
+                <svg class="ico-moon" viewBox="0 0 16 16"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7z"/></svg>
+                <svg class="ico-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg>
+              </button>
+              <button id="btn-close" class="win-btn win-close" type="button" title="关闭 (ESC)">
+                <svg viewBox="0 0 12 12"><path d="M3.2 3.2l5.6 5.6M8.8 3.2l-5.6 5.6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="drop-body">
+            <!-- 文件药丸标签区 -->
+            <div id="file-section" class="file-section hidden">
+              <div class="file-head">
+                <span id="file-count" class="file-count">已附加 0 个文件</span>
+                <button id="btn-clear-files" class="link-btn" type="button">清空</button>
+              </div>
+              <div id="file-chips" class="file-chips"></div>
+            </div>
+
+            <!-- 附带指令输入框 -->
+            <textarea
+              id="prompt-input"
+              class="prompt-input"
+              rows="4"
+              placeholder="输入指令…（Enter 发送，Shift+Enter 换行）"
+            ></textarea>
+
+            <!-- 底部模型选择与发送栏（按 settings.json 动态渲染） -->
+            <div class="drop-footer">
+              <div id="model-seg" class="model-seg">
+                <button data-model="" type="button" class="active" title="跟随 Antigravity 官方当前默认主力">官方默认</button>
+                <button data-model="gemini-helium-medium" type="button" title="gemini-helium-medium">氦基米</button>
+                <button data-model="gemini-4-neon-medium" type="button" title="gemini-4-neon-medium">氖基米</button>
+                <button data-model="gemini-4-carbon-medium" type="button" title="gemini-4-carbon-medium">碳基米</button>
+              </div>
+              <button id="btn-send" class="send-btn" type="button">发送 ✦</button>
+            </div>
+
+            <div id="status-msg" class="status-msg hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/drop.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+src-ui/dist/
+src-tauri/target/
+mcp-app-ui/dist/
+dist-release/
+
+# Compiled binaries & logs
+*.exe
+*.dll
+*.pdb
+*.log
+
+# Local secrets & user runtime configs (NEVER commit)
+local_secrets.json
+settings.json
+ls_bridge.json
+.env
+.env.*
+
+# Raw local asset working folder & OS/editor clutter
+scripts/_raw_assets/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

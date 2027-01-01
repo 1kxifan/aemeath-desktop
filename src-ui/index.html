@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aemeath Desktop</title>
+  </head>
+  <body>
+    <div id="pet-root">
+      <!-- 顶部气泡区 -->
+      <div id="bubble-host" class="bubble-host">
+        <div id="bubble-pill" class="bubble-pill hidden"></div>
+      </div>
+
+      <!-- 主 60FPS 透明画布（精灵 + 2.0s 声痕 + 6 枚徽章 + 落地水波纹水花 + 数据流） -->
+      <canvas id="pet-canvas"></canvas>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
